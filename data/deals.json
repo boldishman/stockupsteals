@@ -93,6 +93,134 @@
       "image": "/deals/lacoste-towel.jpg",
       "url": "https://www.amazon.com/dp/B09MGC868K?tag=stockupsteals-20",
       "checkedAt": "2026-11-30T21:08:00-08:00"
+    },
+    {
+      "id": "all-mighty-pacs-odor-relief-56-2pk",
+      "slug": "all-mighty-pacs",
+      "name": "all free clear MIGHTY PACS Odor Relief, 56 Count, 2-pack",
+      "store": "Amazon",
+      "category": "laundry",
+      "price": 19.8,
+      "subscribePrice": 18.81,
+      "subscribeLabel": "Subscribe & Save",
+      "comparePrice": 31.06,
+      "compareLabel": "Typical",
+      "count": "2 x 56 ct",
+      "image": "/deals/all-mighty-pacs.jpg",
+      "url": "https://www.amazon.com/dp/B07TTM1WNT?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T00:17:00-08:00"
+    },
+    {
+      "id": "persil-original-liquid-825",
+      "slug": "persil-liquid",
+      "name": "Persil Original Liquid Laundry Detergent, 110 Loads, 82.5 Fl Oz",
+      "store": "Amazon",
+      "category": "laundry",
+      "price": 16.51,
+      "subscribePrice": 15.68,
+      "subscribeLabel": "Subscribe & Save",
+      "comparePrice": 22.88,
+      "compareLabel": "Typical",
+      "count": "82.5 oz",
+      "image": "/deals/persil-liquid.jpg",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 16.51,
+          "note": "sold by Walmart.com; only 3 left when checked",
+          "checkedAt": "2026-12-01T00:23:00-08:00"
+        }
+      ],
+      "url": "https://www.amazon.com/dp/B07L67Z4CQ?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T00:18:00-08:00"
+    },
+    {
+      "id": "finish-quantum-fresh-84",
+      "slug": "finish-quantum-84",
+      "name": "Finish Quantum Dishwasher Pods, Fresh Scent, 84ct",
+      "store": "Amazon",
+      "category": "dish",
+      "price": 14.43,
+      "subscribePrice": 13.71,
+      "subscribeLabel": "Subscribe & Save",
+      "comparePrice": 22.94,
+      "compareLabel": "List",
+      "count": "84 ct",
+      "image": "/deals/finish-quantum-84.jpg",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 14.43,
+          "note": "sold by Walmart.com; was $22.00; low stock",
+          "checkedAt": "2026-12-01T00:22:00-08:00"
+        }
+      ],
+      "url": "https://www.amazon.com/dp/B0CN86DV9L?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T00:18:00-08:00"
+    },
+    {
+      "id": "cascade-platinum-plus-57-lemon",
+      "slug": "cascade-platinum-57",
+      "name": "Cascade Platinum Plus Dishwasher Pods, Lemon, 57 Count",
+      "store": "Amazon",
+      "category": "dish",
+      "price": 16.57,
+      "subscribePrice": 15.74,
+      "subscribeLabel": "Subscribe & Save",
+      "comparePrice": 22.94,
+      "compareLabel": "Typical",
+      "count": "57 ct",
+      "image": "/deals/cascade-platinum-57.jpg",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 16.57,
+          "note": "sold by Walmart.com; was $22.94",
+          "checkedAt": "2026-12-01T00:23:00-08:00"
+        }
+      ],
+      "url": "https://www.amazon.com/dp/B0DPLMTPFN?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T00:18:00-08:00"
+    },
+    {
+      "id": "q-tips-original-750",
+      "slug": "q-tips-750",
+      "name": "Q-tips Cotton Swabs Original, 750 Count",
+      "store": "Amazon",
+      "category": "personal_care",
+      "price": 3.77,
+      "subscribePrice": 3.58,
+      "subscribeLabel": "Subscribe & Save",
+      "comparePrice": 5.99,
+      "compareLabel": "List",
+      "count": "750 ct",
+      "image": "/deals/q-tips-750.jpg",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 5.37,
+          "note": "sold by Walmart.com; low stock",
+          "checkedAt": "2026-12-01T00:22:00-08:00"
+        }
+      ],
+      "url": "https://www.amazon.com/dp/B00J4YYFYA?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T00:19:00-08:00"
+    },
+    {
+      "id": "energizer-alkaline-power-aaa-32",
+      "slug": "energizer-aaa-32",
+      "name": "Energizer Alkaline Power AAA Batteries, 32 Count",
+      "store": "Amazon",
+      "category": "batteries",
+      "price": 13.89,
+      "subscribePrice": 13.2,
+      "subscribeLabel": "Subscribe & Save",
+      "comparePrice": 19.99,
+      "compareLabel": "Typical",
+      "count": "32 ct",
+      "image": "/deals/energizer-aaa-32.jpg",
+      "url": "https://www.amazon.com/dp/B09RTVN5GN?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T00:19:00-08:00"
     }
   ]
 }

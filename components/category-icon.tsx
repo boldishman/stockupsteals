@@ -1,10 +1,13 @@
 import {
+  Battery,
   CookingPot,
   Layers,
   ShowerHead,
   SoapDispenserDroplet,
+  Sparkles,
   Tag,
   TowelRack,
+  Utensils,
   WashingMachine,
   type LucideIcon,
 } from "lucide-react";
@@ -16,6 +19,9 @@ const icons: Record<string, LucideIcon> = {
   shampoo: ShowerHead,
   towels: TowelRack,
   cookware: CookingPot,
+  dish: Utensils,
+  batteries: Battery,
+  personal_care: Sparkles,
 };
 
 const labels: Record<string, string> = {
@@ -25,6 +31,9 @@ const labels: Record<string, string> = {
   shampoo: "Shampoo",
   towels: "Towels",
   cookware: "Cookware",
+  dish: "Dish",
+  batteries: "Batteries",
+  personal_care: "Personal care",
 };
 
 export function categoryLabel(category: string): string {

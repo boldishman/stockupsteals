@@ -123,6 +123,49 @@ function TagArt() {
   );
 }
 
+function DishArt() {
+  return (
+    <g>
+      <ellipse cx="80" cy="140" rx="54" ry="8" fill="#dddcd8" />
+      <ellipse cx="80" cy="96" rx="48" ry="16" fill="#d9dde2" />
+      <ellipse cx="80" cy="90" rx="46" ry="18" fill="#f7f7f4" />
+      <ellipse cx="80" cy="88" rx="28" ry="10" fill="#e7e7e3" />
+      <circle cx="62" cy="62" r="10" fill="#3aa0ff" />
+      <circle cx="80" cy="54" r="11" fill="#5bd12e" />
+      <circle cx="98" cy="64" r="9" fill="#ffc400" />
+      <rect x="74" y="28" width="12" height="18" rx="3" fill="#c8c8c4" />
+    </g>
+  );
+}
+
+function BatteryArt() {
+  return (
+    <g>
+      <ellipse cx="80" cy="140" rx="40" ry="7" fill="#dddcd8" />
+      <rect x="48" y="36" width="28" height="92" rx="8" fill="#1f4f86" />
+      <rect x="54" y="24" width="16" height="16" rx="3" fill="#c8c8c4" />
+      <rect x="54" y="70" width="16" height="46" rx="3" fill="#5bd12e" />
+      <rect x="88" y="48" width="28" height="80" rx="8" fill="#ffc400" />
+      <rect x="94" y="36" width="16" height="16" rx="3" fill="#c8c8c4" />
+      <rect x="96" y="78" width="12" height="8" rx="2" fill="#161616" />
+      <rect x="100" y="74" width="4" height="16" rx="1" fill="#161616" />
+    </g>
+  );
+}
+
+function PersonalCareArt() {
+  return (
+    <g>
+      <ellipse cx="80" cy="140" rx="48" ry="8" fill="#dddcd8" />
+      <rect x="46" y="78" width="68" height="36" rx="8" fill="#f7f7f4" />
+      <rect x="46" y="78" width="68" height="12" fill="#5bd12e" />
+      <path d="M58 78c8-28 14-40 22-40s14 12 22 40" fill="#ffffff" stroke="#e4e4e0" />
+      <circle cx="80" cy="36" r="8" fill="#ffc400" />
+      <rect x="76" y="44" width="8" height="34" rx="3" fill="#dededb" />
+    </g>
+  );
+}
+
 const arts: Record<string, () => ReactElement> = {
   laundry: LaundryArt,
   paper: PaperArt,
@@ -130,6 +173,9 @@ const arts: Record<string, () => ReactElement> = {
   shampoo: ShampooArt,
   towels: TowelArt,
   cookware: PotArt,
+  dish: DishArt,
+  batteries: BatteryArt,
+  personal_care: PersonalCareArt,
 };
 
 export function CategoryArt({ category }: { category: string }) {
