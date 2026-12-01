@@ -1,10 +1,13 @@
 import {
   Battery,
   CookingPot,
+  Cpu,
   Layers,
+  Microwave,
   ShowerHead,
   SoapDispenserDroplet,
   Sparkles,
+  Sprout,
   Tag,
   TowelRack,
   Utensils,
@@ -22,6 +25,9 @@ const icons: Record<string, LucideIcon> = {
   dish: Utensils,
   batteries: Battery,
   personal_care: Sparkles,
+  lawn: Sprout,
+  electronics: Cpu,
+  kitchen: Microwave,
 };
 
 const labels: Record<string, string> = {
@@ -34,6 +40,9 @@ const labels: Record<string, string> = {
   dish: "Dish",
   batteries: "Batteries",
   personal_care: "Personal care",
+  lawn: "Lawn",
+  electronics: "Electronics",
+  kitchen: "Kitchen",
 };
 
 export function categoryLabel(category: string): string {

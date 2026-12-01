@@ -166,6 +166,46 @@ function PersonalCareArt() {
   );
 }
 
+function LawnArt() {
+  return (
+    <g>
+      <ellipse cx="80" cy="140" rx="54" ry="8" fill="#dddcd8" />
+      <path d="M28 118h104v10c0 6-20 12-52 12s-52-6-52-12z" fill="#5bd12e" />
+      <path d="M48 118c0-28 8-52 14-70 6 18 10 42 10 70" fill="#3ea31d" />
+      <path d="M70 118c0-36 8-64 16-82 8 18 12 46 12 82" fill="#5bd12e" />
+      <path d="M98 118c0-26 6-48 12-64 6 16 8 38 8 64" fill="#2f9a16" />
+      <rect x="74" y="36" width="12" height="28" rx="3" fill="#c8c8c4" />
+      <circle cx="80" cy="32" r="8" fill="#ffc400" />
+    </g>
+  );
+}
+
+function ElectronicsArt() {
+  return (
+    <g>
+      <ellipse cx="80" cy="140" rx="50" ry="8" fill="#dddcd8" />
+      <rect x="36" y="42" width="88" height="62" rx="8" fill="#161616" />
+      <rect x="42" y="48" width="76" height="46" rx="4" fill="#1f4f86" />
+      <circle cx="80" cy="71" r="10" fill="#5bd12e" />
+      <rect x="68" y="104" width="24" height="8" rx="2" fill="#3f3f3d" />
+      <rect x="58" y="112" width="44" height="6" rx="2" fill="#c8c8c4" />
+    </g>
+  );
+}
+
+function KitchenArt() {
+  return (
+    <g>
+      <ellipse cx="80" cy="140" rx="52" ry="8" fill="#dddcd8" />
+      <rect x="42" y="48" width="76" height="72" rx="12" fill="#ececeb" />
+      <rect x="42" y="48" width="76" height="18" rx="8" fill="#3f3f3d" />
+      <circle cx="58" cy="57" r="3" fill="#ffc400" />
+      <rect x="52" y="78" width="56" height="28" rx="6" fill="#161616" />
+      <path d="M64 88h32" stroke="#5bd12e" strokeWidth="4" strokeLinecap="round" />
+    </g>
+  );
+}
+
 const arts: Record<string, () => ReactElement> = {
   laundry: LaundryArt,
   paper: PaperArt,
@@ -176,6 +216,9 @@ const arts: Record<string, () => ReactElement> = {
   dish: DishArt,
   batteries: BatteryArt,
   personal_care: PersonalCareArt,
+  lawn: LawnArt,
+  electronics: ElectronicsArt,
+  kitchen: KitchenArt,
 };
 
 export function CategoryArt({ category }: { category: string }) {

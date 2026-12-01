@@ -221,6 +221,194 @@
       "image": "/deals/energizer-aaa-32.jpg",
       "url": "https://www.amazon.com/dp/B09RTVN5GN?tag=stockupsteals-20",
       "checkedAt": "2026-12-01T00:19:00-08:00"
+    },
+    {
+      "id": "tide-odor-defense-oxi-63",
+      "slug": "tide-odor-oxi-63",
+      "name": "Tide Odor Defense + Oxi Laundry Detergent Pacs, Original Scent, 63 Count",
+      "store": "Amazon",
+      "category": "laundry",
+      "price": 20.18,
+      "comparePrice": 27.49,
+      "compareLabel": "List",
+      "count": "63 ct",
+      "image": "/deals/tide-odor-oxi-63.jpg",
+      "url": "https://www.amazon.com/dp/B0B1VVM7WF?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T01:23:00-08:00",
+      "subscribePrice": 19.17,
+      "subscribeLabel": "Subscribe & Save",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 20.18,
+          "note": "sold by Walmart.com; was $27.24; same one-time price as Amazon; Amazon S&S is lower",
+          "checkedAt": "2026-12-01T01:28:00-08:00"
+        },
+        {
+          "store": "Target",
+          "price": 29.99,
+          "note": "in stock when searched",
+          "checkedAt": "2026-12-01T01:28:00-08:00"
+        },
+        {
+          "store": "Home Depot",
+          "price": 27.48,
+          "note": "63-ct listing",
+          "checkedAt": "2026-12-01T01:28:00-08:00"
+        }
+      ]
+    },
+    {
+      "id": "quilted-northern-ultra-plush-32",
+      "slug": "quilted-northern-32",
+      "name": "Quilted Northern Ultra Plush Toilet Paper, 32 Mega Rolls =128 Regular Rolls",
+      "store": "Amazon",
+      "category": "paper",
+      "price": 25.57,
+      "comparePrice": 31.32,
+      "compareLabel": "Typical",
+      "count": "32 mega rolls",
+      "image": "/deals/quilted-northern-32.jpg",
+      "url": "https://www.amazon.com/dp/B0BTDQLMGV?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T01:23:00-08:00",
+      "subscribePrice": 24.29,
+      "subscribeLabel": "Subscribe & Save",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 21.99,
+          "note": "32 Mega Rolls listing was out of stock when checked",
+          "checkedAt": "2026-12-01T01:29:00-08:00"
+        }
+      ]
+    },
+    {
+      "id": "ego-power-st1623t-16",
+      "slug": "ego-trimmer-16",
+      "name": "EGO POWER+ 16\" Cordless Weed Trimmer with Battery and Charger - ST1623T",
+      "store": "Amazon",
+      "category": "lawn",
+      "price": 199.0,
+      "comparePrice": 359.0,
+      "compareLabel": "List",
+      "count": "16 in, 4.0Ah battery and charger included",
+      "image": "/deals/ego-trimmer-16.jpg",
+      "url": "https://www.amazon.com/dp/B09RND55QM?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T01:25:00-08:00",
+      "elsewhere": [
+        {
+          "store": "Ace Hardware",
+          "price": 279.0,
+          "note": "listed on sale from $359",
+          "checkedAt": "2026-12-01T01:29:00-08:00"
+        }
+      ]
+    },
+    {
+      "id": "blink-mini-2k-plus",
+      "slug": "blink-mini-2k",
+      "name": "Blink Mini 2K+ (newest model) Plug-in Indoor Security Camera, 1-camera, White",
+      "store": "Amazon",
+      "category": "electronics",
+      "price": 15.99,
+      "comparePrice": 39.99,
+      "compareLabel": "List",
+      "count": "1 camera",
+      "image": "/deals/blink-mini-2k.jpg",
+      "url": "https://www.amazon.com/dp/B0F3BC8661?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T01:25:00-08:00",
+      "elsewhere": [
+        {
+          "store": "Best Buy",
+          "price": 15.99,
+          "note": "1-cam black listing also $15.99, was $39.99",
+          "checkedAt": "2026-12-01T01:29:00-08:00"
+        },
+        {
+          "store": "Home Depot",
+          "price": 15.99,
+          "note": "same $15.99 sale seen in deal trackers",
+          "checkedAt": "2026-12-01T01:29:00-08:00"
+        },
+        {
+          "store": "Walmart",
+          "price": 39.94,
+          "note": "third-party seller listing; not a match",
+          "checkedAt": "2026-12-01T01:29:00-08:00"
+        }
+      ]
+    },
+    {
+      "id": "life360-tile-4pack-black",
+      "slug": "life360-tile-4",
+      "name": "Life360 Tile Bluetooth Tracker, Keys Finder and Item Locator, 4-Pack, Black",
+      "store": "Amazon",
+      "category": "electronics",
+      "price": 39.99,
+      "comparePrice": 79.99,
+      "compareLabel": "List",
+      "count": "4-pack",
+      "image": "/deals/life360-tile-4.jpg",
+      "url": "https://www.amazon.com/dp/B0D634BYLV?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T01:25:00-08:00",
+      "elsewhere": [
+        {
+          "store": "Best Buy",
+          "price": 71.99,
+          "note": "4-pack black, comparable value $79.99",
+          "checkedAt": "2026-12-01T01:30:00-08:00"
+        },
+        {
+          "store": "Walmart",
+          "price": 79.99,
+          "note": "4-pack black in stock",
+          "checkedAt": "2026-12-01T01:30:00-08:00"
+        }
+      ]
+    },
+    {
+      "id": "ninja-air-fryer-pro-af141",
+      "slug": "ninja-air-fryer-pro",
+      "name": "Ninja Air Fryer Pro, 5 Qt, 4-in-1, Grey, AF141",
+      "store": "Amazon",
+      "category": "kitchen",
+      "price": 78.99,
+      "comparePrice": 129.99,
+      "compareLabel": "List",
+      "count": "5 qt",
+      "image": "/deals/ninja-air-fryer-pro.jpg",
+      "url": "https://www.amazon.com/dp/B0CSZ7WBYW?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T01:25:00-08:00",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 78.98,
+          "note": "camelcamelcamel Walmart price as of Nov 24, 2026; $0.01 under Amazon",
+          "checkedAt": "2026-11-24T10:31:00-08:00"
+        }
+      ]
+    },
+    {
+      "id": "beats-studio-pro-black",
+      "slug": "beats-studio-pro",
+      "name": "Beats Studio Pro Over-Ear Headphones - 40H Battery, ANC - Black",
+      "store": "Amazon",
+      "category": "electronics",
+      "price": 149.0,
+      "comparePrice": 299.99,
+      "compareLabel": "List",
+      "count": "1, black",
+      "image": "/deals/beats-studio-pro.jpg",
+      "url": "https://www.amazon.com/dp/B0C8PR4W22?tag=stockupsteals-20",
+      "checkedAt": "2026-12-01T01:26:00-08:00",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 169.95,
+          "note": "camelcamelcamel Walmart price as of Sep 13, 2026; may have changed",
+          "checkedAt": "2026-09-13T15:04:00-08:00"
+        }
+      ]
     }
   ]
 }
