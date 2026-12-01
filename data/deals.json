@@ -1,0 +1,66 @@
+{
+  "deals": [
+    {
+      "id": "tide-pods-112-original",
+      "name": "Tide PODS 3-in-1 112-ct Original",
+      "store": "Amazon",
+      "category": "laundry",
+      "price": 23.15,
+      "subscribePrice": 21.99,
+      "subscribeLabel": "Subscribe & Save",
+      "comparePrice": 27.49,
+      "compareLabel": "List",
+      "url": "https://www.amazon.com/dp/B0B9YVG4LR?tag=stockupsteals-20",
+      "checkedAt": "2026-11-30T21:08:00-08:00"
+    },
+    {
+      "id": "bounty-quick-size-8",
+      "name": "Bounty Quick-Size Paper Towels 8 Family Triple Rolls",
+      "store": "Amazon",
+      "category": "paper",
+      "price": 24.98,
+      "subscribePrice": 23.73,
+      "subscribeLabel": "Subscribe & Save",
+      "comparePrice": 29.99,
+      "compareLabel": "List",
+      "url": "https://www.amazon.com/dp/B0DQYP1L95?tag=stockupsteals-20",
+      "checkedAt": "2026-11-30T21:08:00-08:00"
+    },
+    {
+      "id": "suave-men-citrus-rush-4x40",
+      "name": "Suave Men Citrus Rush 3-in-1, 4 x 40oz",
+      "store": "Amazon",
+      "category": "soap",
+      "price": 15.9,
+      "subscribePrice": 15.1,
+      "subscribeLabel": "Subscribe & Save",
+      "comparePrice": 22.97,
+      "compareLabel": "Typical",
+      "url": "https://www.amazon.com/dp/B0FPHJ55PB?tag=stockupsteals-20",
+      "checkedAt": "2026-11-30T21:08:00-08:00"
+    },
+    {
+      "id": "pantene-miracles-infinite-lengths",
+      "name": "Pantene Pro-V Miracles Infinite Lengths shampoo 13.5oz",
+      "store": "Amazon",
+      "category": "shampoo",
+      "price": 6.99,
+      "comparePrice": 10.99,
+      "compareLabel": "List",
+      "note": "Clip the $4 coupon on the product page. That brings it to $2.99 before tax.",
+      "url": "https://www.amazon.com/dp/B0CFGC647W?tag=stockupsteals-20",
+      "checkedAt": "2026-11-30T21:08:00-08:00"
+    },
+    {
+      "id": "lacoste-heritage-bath-towel",
+      "name": "Lacoste Heritage Supima cotton bath towel 30x54",
+      "store": "Amazon",
+      "category": "towels",
+      "price": 11.99,
+      "comparePrice": 36,
+      "compareLabel": "List",
+      "url": "https://www.amazon.com/dp/B09MGC868K?tag=stockupsteals-20",
+      "checkedAt": "2026-11-30T21:08:00-08:00"
+    }
+  ]
+}
