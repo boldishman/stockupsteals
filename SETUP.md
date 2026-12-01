@@ -67,6 +67,7 @@ Edit only `data/deals.json`. Cards render in the order they appear in the `deals
 ```json
 {
   "id": "short-unique-id",
+  "slug": "tide-pods",
   "name": "Product name and size",
   "store": "Amazon",
   "category": "laundry",
@@ -92,6 +93,7 @@ Edit only `data/deals.json`. Cards render in the order they appear in the `deals
 }
 ```
 
+- `slug` is the deal page address, `/deal/tide-pods`. Use short lowercase words separated by hyphens. Each slug is used once. The home card links there. The build also writes a 1200×630 preview image for that page.
 - `category` can be `laundry`, `paper`, `soap`, `shampoo`, `towels`, or `cookware`. Anything else still shows, with a generic tag icon.
 - `compareLabel` is the word in front of the crossed-out price, such as `List` or `Typical`.
 - Leave out `subscribePrice` when there is no Subscribe & Save price. Leave out `note` when there is nothing extra to say.

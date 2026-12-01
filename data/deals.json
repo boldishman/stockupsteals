@@ -3,6 +3,7 @@
   "deals": [
     {
       "id": "tide-pods-112-original",
+      "slug": "tide-pods",
       "name": "Tide PODS 3-in-1 112-ct Original",
       "store": "Amazon",
       "category": "laundry",
@@ -27,6 +28,7 @@
     },
     {
       "id": "bounty-quick-size-8",
+      "slug": "bounty-paper-towels",
       "name": "Bounty Quick-Size Paper Towels 8 Family Triple Rolls",
       "store": "Amazon",
       "category": "paper",
@@ -42,6 +44,7 @@
     },
     {
       "id": "suave-men-citrus-rush-4x40",
+      "slug": "suave-men-3in1",
       "name": "Suave Men Citrus Rush 3-in-1, 4 x 40oz",
       "store": "Amazon",
       "category": "soap",
@@ -57,6 +60,7 @@
     },
     {
       "id": "pantene-miracles-infinite-lengths",
+      "slug": "pantene-shampoo",
       "name": "Pantene Pro-V Miracles Infinite Lengths shampoo 13.5oz",
       "store": "Amazon",
       "category": "shampoo",
@@ -78,6 +82,7 @@
     },
     {
       "id": "lacoste-heritage-bath-towel",
+      "slug": "lacoste-towel",
       "name": "Lacoste Heritage Supima cotton bath towel 30x54",
       "store": "Amazon",
       "category": "towels",

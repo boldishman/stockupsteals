@@ -2,6 +2,7 @@ import rawDeals from "@/data/deals.json";
 
 export type Deal = {
   id: string;
+  slug: string;
   name: string;
   store: string;
   category: string;
@@ -122,6 +123,12 @@ function parseDeal(value: unknown, index: number): Deal {
   }
 
   const id = requiredString(value, "id", `#${index + 1}`);
+  const slug = requiredString(value, "slug", id);
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error(
+      `Deal "${id}" slug must be short lowercase words separated by hyphens, such as tide-pods.`,
+    );
+  }
   const url = requiredString(value, "url", id);
   assertAllowlistedDealUrl(url, id);
 
@@ -144,6 +151,7 @@ function parseDeal(value: unknown, index: number): Deal {
 
   return {
     id,
+    slug,
     name: requiredString(value, "name", id),
     store: requiredString(value, "store", id),
     category: requiredString(value, "category", id),
@@ -171,7 +179,19 @@ export function getDeals(): Deal[] {
   if (!isRecord(rawDeals) || !Array.isArray(rawDeals.deals)) {
     throw new Error("data/deals.json must be an object with a deals array.");
   }
-  return rawDeals.deals.map(parseDeal);
+  const deals = rawDeals.deals.map(parseDeal);
+  const seen = new Set<string>();
+  for (const deal of deals) {
+    if (seen.has(deal.slug)) {
+      throw new Error(`Deal slug "${deal.slug}" is used more than once.`);
+    }
+    seen.add(deal.slug);
+  }
+  return deals;
+}
+
+export function getDealBySlug(slug: string): Deal | undefined {
+  return getDeals().find((deal) => deal.slug === slug);
 }
 
 // Run at import so `next build` fails before any page renders a disallowed deal URL.

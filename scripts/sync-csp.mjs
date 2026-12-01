@@ -55,10 +55,16 @@ for (const file of walk(outDir)) {
     styleAttributes += 1;
     void match;
   }
-  for (const match of html.matchAll(/<(?:img|link|script)\b[^>]*>/gi)) {
+  for (const match of html.matchAll(/<(img|script|link)\b[^>]*>/gi)) {
     const tag = match[0];
+    const kind = match[1].toLowerCase();
     const url = tag.match(/\s(?:src|href)=["'](https?:[^"']+)["']/i);
-    if (url) externalAssets.push(`${file} ${url[1]}`);
+    if (!url) continue;
+    const loadsAsset =
+      kind !== "link" ||
+      /rel=["']stylesheet["']/i.test(tag) ||
+      /rel=["'](?:preload|modulepreload)["']/i.test(tag);
+    if (loadsAsset) externalAssets.push(`${file} ${url[1]}`);
   }
 }
 

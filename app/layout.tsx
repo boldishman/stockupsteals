@@ -12,6 +12,7 @@ const outfit = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://stockupsteals.vercel.app"),
   title: {
     default: "StockUpSteals — Stock up. Pay less.",
     template: "%s · StockUpSteals",

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { CategoryArt } from "@/components/category-art";
 import { categoryLabel } from "@/components/category-icon";
@@ -51,7 +52,12 @@ export function DealCard({ deal }: { deal: Deal }) {
       : 0;
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141414]">
+    <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#141414]">
+      <Link
+        href={`/deal/${deal.slug}`}
+        aria-label={`${deal.name}, ${formatMoney(deal.price)} at ${deal.store}`}
+        className="absolute inset-0 z-10 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ffc400]"
+      />
       <div className="relative aspect-square bg-[#f4f4f1]">
         {deal.image ? (
           <Image
@@ -123,7 +129,7 @@ export function DealCard({ deal }: { deal: Deal }) {
 
         <p className="mt-3 text-xs font-medium text-white/50">Checked {formatCheckedAt(deal.checkedAt)}</p>
 
-        <div className="mt-auto pt-3">
+        <div className="relative z-20 mt-auto pt-3">
           <a
             href={deal.url}
             target="_blank"
