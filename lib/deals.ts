@@ -53,6 +53,39 @@ function requiredString(record: Record<string, unknown>, key: string, id: string
   return value.trim();
 }
 
+const ALLOWED_DEAL_HOSTS = [
+  "amazon.com",
+  "amzn.to",
+  "walmart.com",
+  "goto.walmart.com",
+  "target.com",
+] as const;
+
+function assertAllowlistedDealUrl(url: string, id: string) {
+  let parsed: URL;
+  try {
+    parsed = new URL(url);
+  } catch {
+    throw new Error(`Deal "${id}" url is not a valid URL.`);
+  }
+  if (parsed.protocol !== "https:") {
+    throw new Error(`Deal "${id}" url must use https.`);
+  }
+  if (parsed.username !== "" || parsed.password !== "") {
+    throw new Error(`Deal "${id}" url must not include credentials.`);
+  }
+  if (parsed.port !== "" && parsed.port !== "443") {
+    throw new Error(`Deal "${id}" url must not include a non-default port.`);
+  }
+  const host = parsed.hostname.toLowerCase().replace(/\.$/, "");
+  const allowed = ALLOWED_DEAL_HOSTS.some((name) => host === name || host.endsWith(`.${name}`));
+  if (!allowed) {
+    throw new Error(
+      `Deal "${id}" url host "${host}" is not allowlisted. Allowed hosts: ${ALLOWED_DEAL_HOSTS.join(", ")}.`,
+    );
+  }
+}
+
 function requiredNumber(record: Record<string, unknown>, key: string, id: string) {
   const value = record[key];
   if (typeof value !== "number" || !Number.isFinite(value)) {
@@ -90,9 +123,7 @@ function parseDeal(value: unknown, index: number): Deal {
 
   const id = requiredString(value, "id", `#${index + 1}`);
   const url = requiredString(value, "url", id);
-  if (!url.startsWith("https://")) {
-    throw new Error(`Deal "${id}" url must start with https://.`);
-  }
+  assertAllowlistedDealUrl(url, id);
 
   const subscribePrice = value.subscribePrice;
   const note = value.note;
@@ -142,6 +173,9 @@ export function getDeals(): Deal[] {
   }
   return rawDeals.deals.map(parseDeal);
 }
+
+// Run at import so `next build` fails before any page renders a disallowed deal URL.
+getDeals();
 
 export function formatMoney(amount: number): string {
   return money.format(amount);

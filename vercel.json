@@ -1,0 +1,41 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-3YMSGSJb2lnGzzqIdVAXGB1dlZdY0TksRbRG/8OsfHw=' 'sha256-A0AuPgjIvLDDcWDc1Dg4793QB7f6Cymyhcvkk8SlIDs=' 'sha256-OBTN3RiyCV4Bq7dFqZ5a2pAXjnCcCYeTJMO2I/LYKeo=' 'sha256-i6gutI8sxSnTqeDMKhI63I9eYVGx3V1aJN4XjoRc9C8=' 'sha256-kagmy1f9nqGb1QiR2+pXwlWxKRzpPJ761KjhfALh4VU=' 'sha256-mWh2UoeeALOwETqSfvQl6py71I7Hf4H8oWalyOfYhJ0=' 'sha256-pKTgSrVU4836fhdTQ9j5BwHZh9CgdpZpROurZmcNxDY='; img-src 'self' data:; style-src 'self' 'sha256-Z5XTK23DFuEMs0PwnyZDO9SWxemQ5HxcpVaBNuUJyWY='; style-src-attr 'unsafe-inline'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'; object-src 'none'; upgrade-insecure-requests"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(), geolocation=(), gyroscope=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), xr-spatial-tracking=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        }
+      ]
+    }
+  ]
+}

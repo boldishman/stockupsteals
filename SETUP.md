@@ -2,6 +2,12 @@
 
 Do these yourself. The site is a static Next.js export: no server, no database, no environment variables. Build command is `npm run build`. The files land in `out/` because `next.config.ts` sets `output: "export"`.
 
+## Deploy on Vercel
+
+Import **boldishman/stockupsteals** in Vercel on a Hobby team. Framework: **Next.js**. Build command: `npm run build`. Output directory: `out`.
+
+`vercel.json` sends a strict Content-Security-Policy on every route. `script-src` is `'self'` plus sha256 hashes of the inline scripts this static export emits. It does not allow `'unsafe-inline'` or `'unsafe-eval'`. `style-src` is `'self'` (plus a hash if the export emits a `<style>` block). `style-src-attr 'unsafe-inline'` is set because Next.js `<Image fill>` writes inline `style` attributes for positioning, and those values change with the layout. Stylesheets are not given `'unsafe-inline'`.
+
 ## a) Deploy on Vercel
 
 Cursor’s start page for a codebase is [cursor.com/codebase/get-started](https://cursor.com/codebase/get-started). Vercel’s Origin docs are [vercel.com/docs/git/vercel-for-origin](https://vercel.com/docs/git/vercel-for-origin). Origin apps are listed at [cursor.com/codebase/settings/apps](https://cursor.com/codebase/settings/apps).
@@ -90,7 +96,7 @@ Edit only `data/deals.json`. Cards render in the order they appear in the `deals
 - `compareLabel` is the word in front of the crossed-out price, such as `List` or `Typical`.
 - Leave out `subscribePrice` when there is no Subscribe & Save price. Leave out `note` when there is nothing extra to say.
 - `checkedAt` is the moment you looked, with the timezone offset. The site shows it in Pacific Time.
-- `url` must start with `https://`.
+- `url` must be `https` with no credentials and no custom port. The host must be `amazon.com`, `amzn.to`, `walmart.com`, `goto.walmart.com`, or `target.com`, or a subdomain of one of those (for example `www.amazon.com`). `npm run build` fails otherwise.
 - `count` is optional. A short size label such as `112 ct`, `8 rolls`, or `13.5 oz`. It shows as a pill on the bottom-right of the picture. Leave it out if there is no size to show.
 - `elsewhere` is optional. Leave it out entirely when you have not checked another store. Do not add an empty array or a placeholder price. Each entry is `{ "store", "price", "shipping" (optional), "note" (optional), "checkedAt" }`.
 - If `shipping` is present, the card shows the delivered total, like `Walmart $39.98 delivered ($28.99 + $10.99 ship)`, and the savings are against that total (`price` + `shipping` minus our `price`). If `shipping` is absent, the card shows only `Walmart $7.04`. It does not say shipping is free or paid. Never type a shipping number you did not see.
@@ -98,3 +104,13 @@ Edit only `data/deals.json`. Cards render in the order they appear in the `deals
 - Do not paste, hotlink, or scrape Amazon product images. Associates rules allow product images only from the official Product Advertising API, which unlocks after 3 qualifying sales. When you have that access, save the file in `public/deals/` and set `image` to a local path such as `/deals/tide-pods.jpg`. A remote URL is rejected. The same note is at the top of `data/deals.json` (`imageNote`) and in the README.
 
 Commit and push. If Vercel is connected, that push starts a new deployment. Locally, `npm run dev` shows the new card.
+
+## Owner security checklist
+
+These stay with the account owner. This repository cannot turn them on.
+
+- Enable GitHub two-factor authentication on the account that owns `boldishman/stockupsteals`.
+- Turn on branch protection for `main`: require the CI workflow to pass before merging, and block force pushes.
+- Enable GitHub secret scanning, push protection, and Dependabot alerts.
+- Enable two-factor authentication on the Vercel account that deploys this project.
+- After the production domain serves the committed `Strict-Transport-Security` header (`max-age=63072000; includeSubDomains; preload`) over HTTPS, submit that domain at [hstspreload.org](https://hstspreload.org/) if you want browsers to preload it.

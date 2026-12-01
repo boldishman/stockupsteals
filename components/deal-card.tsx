@@ -127,7 +127,7 @@ export function DealCard({ deal }: { deal: Deal }) {
           <a
             href={deal.url}
             target="_blank"
-            rel="sponsored nofollow noopener"
+            rel="noopener noreferrer sponsored nofollow"
             className={cn(buttonVariants({ variant: "deal", size: "lg" }), "h-11 text-sm")}
           >
             Get deal
