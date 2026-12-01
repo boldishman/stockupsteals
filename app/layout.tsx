@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col bg-black text-white">
         <SiteHeader />
         <p className="bg-black px-4 py-1 text-center text-[12px] leading-4 text-[#9a9a9a] sm:whitespace-nowrap">
-          As an Amazon Associate I earn from qualifying purchases. Prices change and were accurate when checked.
+          As an Amazon Associate I earn from qualifying purchases. Prices change fast, deals this good don't last. Accurate as of the time checked.
         </p>
         <main className="flex-1">{children}</main>
         <SiteFooter />

@@ -4,7 +4,7 @@ export function DisclosureNote({ id }: { id?: string }) {
       <span className="font-semibold text-white">
         As an Amazon Associate I earn from qualifying purchases.
       </span>{" "}
-      Prices change and were accurate when checked.
+      Prices change fast, deals this good don't last. Accurate as of the time checked.
     </p>
   );
 }
