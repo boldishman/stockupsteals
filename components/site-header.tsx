@@ -16,7 +16,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-[#5bd12e]/30 bg-black/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2 sm:px-6">
         <Link href="/" className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffc400]">
           <Image
             src="/brand/logo.png"
@@ -24,7 +24,7 @@ export function SiteHeader() {
             width={228}
             height={152}
             priority
-            className="h-16 w-auto sm:h-20"
+            className="h-20 w-auto sm:h-28"
           />
         </Link>
         <nav aria-label="Primary" className="flex flex-wrap items-center justify-end gap-x-1 gap-y-1">

@@ -11,6 +11,7 @@ export type Deal = {
   comparePrice: number;
   compareLabel: string;
   note?: string;
+  image?: string;
   url: string;
   checkedAt: string;
 };
@@ -64,6 +65,17 @@ function parseDeal(value: unknown, index: number): Deal {
   const subscribePrice = value.subscribePrice;
   const note = value.note;
   const subscribeLabel = value.subscribeLabel;
+  const image = typeof value.image === "string" ? value.image.trim() : "";
+  if (image && !image.startsWith("/")) {
+    throw new Error(
+      `Deal "${id}" image must be a local path like /deals/photo.jpg. Do not paste an Amazon image URL.`,
+    );
+  }
+  if (/amazon|ssl-images-amazon|media-amazon/i.test(image)) {
+    throw new Error(
+      `Deal "${id}" image looks like an Amazon product image. Save a Product Advertising API image under public/deals/ instead.`,
+    );
+  }
 
   return {
     id,
@@ -82,6 +94,7 @@ function parseDeal(value: unknown, index: number): Deal {
     comparePrice: requiredNumber(value, "comparePrice", id),
     compareLabel: requiredString(value, "compareLabel", id),
     note: typeof note === "string" && note.trim() !== "" ? note.trim() : undefined,
+    image: image || undefined,
     url,
     checkedAt: requiredString(value, "checkedAt", id),
   };

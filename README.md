@@ -26,3 +26,15 @@ npm run build
 ## Add a deal
 
 Edit only `data/deals.json`. The steps are in `SETUP.md`.
+
+## Product images
+
+Each deal has an optional `image` field. Leave it as `""` and the card shows a category illustration.
+
+Do not download, hotlink, or scrape Amazon product photos. The Amazon Associates rules allow product images only through the official Product Advertising API, and that API unlocks after 3 qualifying sales. When you have access:
+
+1. Request the image through the Product Advertising API.
+2. Save the file in `public/deals/` (for example `public/deals/tide-pods.jpg`).
+3. Set that deal’s `image` to the local path: `/deals/tide-pods.jpg`.
+
+A value that is not a local path, or that looks like an Amazon image URL, fails the build.

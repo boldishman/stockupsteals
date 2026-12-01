@@ -70,6 +70,7 @@ Edit only `data/deals.json`. Cards render in the order they appear in the `deals
   "comparePrice": 27.49,
   "compareLabel": "List",
   "note": "Optional. Use this for a coupon the shopper still has to clip.",
+  "image": "",
   "url": "https://www.amazon.com/dp/ASIN?tag=stockupsteals-20",
   "checkedAt": "2026-11-30T21:08:00-08:00"
 }
@@ -80,6 +81,7 @@ Edit only `data/deals.json`. Cards render in the order they appear in the `deals
 - Leave out `subscribePrice` when there is no Subscribe & Save price. Leave out `note` when there is nothing extra to say.
 - `checkedAt` is the moment you looked, with the timezone offset. The site shows it in Pacific Time.
 - `url` must start with `https://`.
-- Do not paste Amazon product image URLs into this file. The cards use category icons, not retailer photos.
+- `image` is optional. Leave it as `""` and the card shows a category drawing (laundry tub, paper towels, bottle, towel, or pot).
+- Do not paste, hotlink, or scrape Amazon product images. Associates rules allow product images only from the official Product Advertising API, which unlocks after 3 qualifying sales. When you have that access, save the file in `public/deals/` and set `image` to a local path such as `/deals/tide-pods.jpg`. A remote URL is rejected. The same note is at the top of `data/deals.json` (`imageNote`) and in the README.
 
 Commit and push. If Vercel is connected, that push starts a new deployment. Locally, `npm run dev` shows the new card.
