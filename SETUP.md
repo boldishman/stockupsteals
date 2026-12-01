@@ -70,7 +70,17 @@ Edit only `data/deals.json`. Cards render in the order they appear in the `deals
   "comparePrice": 27.49,
   "compareLabel": "List",
   "note": "Optional. Use this for a coupon the shopper still has to clip.",
-  "image": "",
+  "count": "112 ct",
+  "image": "/deals/tide-pods.jpg",
+  "elsewhere": [
+    {
+      "store": "Walmart",
+      "price": 28.99,
+      "shipping": 10.99,
+      "note": "marketplace seller",
+      "checkedAt": "2026-11-30T20:00:00-08:00"
+    }
+  ],
   "url": "https://www.amazon.com/dp/ASIN?tag=stockupsteals-20",
   "checkedAt": "2026-11-30T21:08:00-08:00"
 }
@@ -81,7 +91,10 @@ Edit only `data/deals.json`. Cards render in the order they appear in the `deals
 - Leave out `subscribePrice` when there is no Subscribe & Save price. Leave out `note` when there is nothing extra to say.
 - `checkedAt` is the moment you looked, with the timezone offset. The site shows it in Pacific Time.
 - `url` must start with `https://`.
-- `image` is optional. Leave it as `""` and the card shows a category drawing (laundry tub, paper towels, bottle, towel, or pot).
+- `count` is optional. A short size label such as `112 ct`, `8 rolls`, or `13.5 oz`. It shows as a pill on the bottom-right of the picture. Leave it out if there is no size to show.
+- `elsewhere` is optional. Leave it out entirely when you have not checked another store. Do not add an empty array or a placeholder price. Each entry is `{ "store", "price", "shipping" (optional), "note" (optional), "checkedAt" }`.
+- If `shipping` is present, the card shows the delivered total, like `Walmart $39.98 delivered ($28.99 + $10.99 ship)`, and the savings are against that total (`price` + `shipping` minus our `price`). If `shipping` is absent, the card shows only `Walmart $7.04`. It does not say shipping is free or paid. Never type a shipping number you did not see.
+- `image` is optional. Leave it as `""` and the card shows a category drawing (laundry tub, paper towels, bottle, towel, or pot). A local photo such as `/deals/tide-pods.jpg` fills the picture area. The card marks every picture “Illustrative image”.
 - Do not paste, hotlink, or scrape Amazon product images. Associates rules allow product images only from the official Product Advertising API, which unlocks after 3 qualifying sales. When you have that access, save the file in `public/deals/` and set `image` to a local path such as `/deals/tide-pods.jpg`. A remote URL is rejected. The same note is at the top of `data/deals.json` (`imageNote`) and in the README.
 
 Commit and push. If Vercel is connected, that push starts a new deployment. Locally, `npm run dev` shows the new card.

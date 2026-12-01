@@ -2,8 +2,45 @@ import Image from "next/image";
 import { buttonVariants } from "@/components/ui/button";
 import { CategoryArt } from "@/components/category-art";
 import { categoryLabel } from "@/components/category-icon";
-import { formatCheckedAt, formatMoney, percentOff, savings, type Deal } from "@/lib/deals";
+import {
+  elsewhereDelivered,
+  elsewhereSavings,
+  formatCheckedAt,
+  formatMoney,
+  percentOff,
+  savings,
+  type Deal,
+  type ElsewhereOffer,
+} from "@/lib/deals";
 import { cn } from "@/lib/utils";
+
+function ElsewhereLine({ offer, ourPrice }: { offer: ElsewhereOffer; ourPrice: number }) {
+  const hasShipping = typeof offer.shipping === "number" && offer.shipping > 0;
+  const saved = elsewhereSavings(ourPrice, offer);
+
+  return (
+    <li className="text-sm leading-5 text-white/75">
+      {hasShipping ? (
+        <>
+          <span className="font-semibold text-white">
+            {offer.store} {formatMoney(elsewhereDelivered(offer))} delivered
+          </span>{" "}
+          ({formatMoney(offer.price)} + {formatMoney(offer.shipping ?? 0)} ship)
+        </>
+      ) : (
+        <span className="font-semibold text-white">
+          {offer.store} {formatMoney(offer.price)}
+        </span>
+      )}
+      {offer.note ? <span className="text-white/55"> · {offer.note}</span> : null}
+      {saved > 0 ? (
+        <span className="mt-0.5 block font-semibold text-[#5bd12e]">
+          You save {formatMoney(saved)} vs {offer.store}
+        </span>
+      ) : null}
+    </li>
+  );
+}
 
 export function DealCard({ deal }: { deal: Deal }) {
   const off = percentOff(deal.price, deal.comparePrice);
@@ -22,13 +59,21 @@ export function DealCard({ deal }: { deal: Deal }) {
             alt={deal.name}
             fill
             sizes="(min-width: 1280px) 22vw, (min-width: 640px) 45vw, 92vw"
-            className="object-contain p-4"
+            className="object-contain"
           />
         ) : (
           <div className="flex h-full items-center justify-center">
             <CategoryArt category={deal.category} />
           </div>
         )}
+        <p className="absolute bottom-2 left-2 rounded bg-[#f4f4f1]/85 px-1.5 py-0.5 text-[10px] leading-none font-medium text-[#4a4a4a]">
+          Illustrative image
+        </p>
+        {deal.count ? (
+          <p className="absolute right-2 bottom-2 rounded-full bg-[#141414] px-2.5 py-1 text-xs font-extrabold text-[#5bd12e]">
+            {deal.count}
+          </p>
+        ) : null}
         {off > 0 ? (
           <p className="absolute top-3 right-3 rounded-full bg-[#ffc400] px-2.5 py-1 text-xs font-extrabold text-black">
             {off}% off
@@ -60,6 +105,13 @@ export function DealCard({ deal }: { deal: Deal }) {
               or {formatMoney(deal.subscribePrice)} with {deal.subscribeLabel}
               {subscribeOff > 0 ? ` (${subscribeOff}% off ${deal.compareLabel.toLowerCase()})` : ""}
             </p>
+          ) : null}
+          {deal.elsewhere && deal.elsewhere.length > 0 ? (
+            <ul className="mt-2 list-none space-y-1.5">
+              {deal.elsewhere.map((offer) => (
+                <ElsewhereLine key={`${offer.store}-${offer.checkedAt}-${offer.price}`} offer={offer} ourPrice={deal.price} />
+              ))}
+            </ul>
           ) : null}
         </div>
 

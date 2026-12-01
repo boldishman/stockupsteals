@@ -12,7 +12,17 @@ export type Deal = {
   compareLabel: string;
   note?: string;
   image?: string;
+  count?: string;
+  elsewhere?: ElsewhereOffer[];
   url: string;
+  checkedAt: string;
+};
+
+export type ElsewhereOffer = {
+  store: string;
+  price: number;
+  shipping?: number;
+  note?: string;
   checkedAt: string;
 };
 
@@ -51,6 +61,28 @@ function requiredNumber(record: Record<string, unknown>, key: string, id: string
   return value;
 }
 
+function parseElsewhere(value: unknown, id: string): ElsewhereOffer[] | undefined {
+  if (value === undefined || value === null) return undefined;
+  if (!Array.isArray(value) || value.length === 0) return undefined;
+
+  return value.map((entry, index) => {
+    if (!isRecord(entry)) {
+      throw new Error(`Deal "${id}" elsewhere #${index + 1} must be an object.`);
+    }
+    const store = requiredString(entry, "store", `${id} elsewhere`);
+    const price = requiredNumber(entry, "price", `${id} elsewhere ${store}`);
+    const shipping = entry.shipping;
+    const note = entry.note;
+    return {
+      store,
+      price,
+      shipping: typeof shipping === "number" && Number.isFinite(shipping) ? shipping : undefined,
+      note: typeof note === "string" && note.trim() !== "" ? note.trim() : undefined,
+      checkedAt: requiredString(entry, "checkedAt", `${id} elsewhere ${store}`),
+    };
+  });
+}
+
 function parseDeal(value: unknown, index: number): Deal {
   if (!isRecord(value)) {
     throw new Error(`Deal #${index + 1} in data/deals.json must be an object.`);
@@ -66,6 +98,8 @@ function parseDeal(value: unknown, index: number): Deal {
   const note = value.note;
   const subscribeLabel = value.subscribeLabel;
   const image = typeof value.image === "string" ? value.image.trim() : "";
+  const count = typeof value.count === "string" ? value.count.trim() : "";
+  const elsewhere = parseElsewhere(value.elsewhere, id);
   if (image && !image.startsWith("/")) {
     throw new Error(
       `Deal "${id}" image must be a local path like /deals/photo.jpg. Do not paste an Amazon image URL.`,
@@ -95,6 +129,8 @@ function parseDeal(value: unknown, index: number): Deal {
     compareLabel: requiredString(value, "compareLabel", id),
     note: typeof note === "string" && note.trim() !== "" ? note.trim() : undefined,
     image: image || undefined,
+    count: count || undefined,
+    elsewhere,
     url,
     checkedAt: requiredString(value, "checkedAt", id),
   };
@@ -124,4 +160,12 @@ export function formatCheckedAt(iso: string): string {
 
 export function savings(price: number, comparePrice: number): number {
   return Math.max(0, comparePrice - price);
+}
+
+export function elsewhereDelivered(offer: ElsewhereOffer): number {
+  return offer.price + (offer.shipping ?? 0);
+}
+
+export function elsewhereSavings(ourPrice: number, offer: ElsewhereOffer): number {
+  return elsewhereDelivered(offer) - ourPrice;
 }

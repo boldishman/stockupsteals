@@ -11,7 +11,17 @@
       "subscribeLabel": "Subscribe & Save",
       "comparePrice": 27.49,
       "compareLabel": "List",
-      "image": "",
+      "count": "112 ct",
+      "image": "/deals/tide-pods.jpg",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 28.99,
+          "shipping": 10.99,
+          "note": "marketplace seller",
+          "checkedAt": "2026-11-30T20:00:00-08:00"
+        }
+      ],
       "url": "https://www.amazon.com/dp/B0B9YVG4LR?tag=stockupsteals-20",
       "checkedAt": "2026-11-30T21:08:00-08:00"
     },
@@ -25,7 +35,8 @@
       "subscribeLabel": "Subscribe & Save",
       "comparePrice": 29.99,
       "compareLabel": "List",
-      "image": "",
+      "count": "8 rolls",
+      "image": "/deals/bounty-paper-towels.jpg",
       "url": "https://www.amazon.com/dp/B0DQYP1L95?tag=stockupsteals-20",
       "checkedAt": "2026-11-30T21:08:00-08:00"
     },
@@ -39,7 +50,8 @@
       "subscribeLabel": "Subscribe & Save",
       "comparePrice": 22.97,
       "compareLabel": "Typical",
-      "image": "",
+      "count": "4 x 40 oz",
+      "image": "/deals/suave-men-3in1.jpg",
       "url": "https://www.amazon.com/dp/B0FPHJ55PB?tag=stockupsteals-20",
       "checkedAt": "2026-11-30T21:08:00-08:00"
     },
@@ -52,7 +64,15 @@
       "comparePrice": 10.99,
       "compareLabel": "List",
       "note": "Clip the $4 coupon on the product page. That brings it to $2.99 before tax.",
-      "image": "",
+      "count": "13.5 oz",
+      "image": "/deals/pantene-shampoo.jpg",
+      "elsewhere": [
+        {
+          "store": "Walmart",
+          "price": 7.04,
+          "checkedAt": "2026-11-30T20:00:00-08:00"
+        }
+      ],
       "url": "https://www.amazon.com/dp/B0CFGC647W?tag=stockupsteals-20",
       "checkedAt": "2026-11-30T21:08:00-08:00"
     },
@@ -64,7 +84,8 @@
       "price": 11.99,
       "comparePrice": 36,
       "compareLabel": "List",
-      "image": "",
+      "count": "1 towel",
+      "image": "/deals/lacoste-towel.jpg",
       "url": "https://www.amazon.com/dp/B09MGC868K?tag=stockupsteals-20",
       "checkedAt": "2026-11-30T21:08:00-08:00"
     }
