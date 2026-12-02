@@ -5,6 +5,7 @@ import {
   Layers,
   Microwave,
   ShowerHead,
+  SprayCan,
   SoapDispenserDroplet,
   Sparkles,
   Sprout,
@@ -28,6 +29,7 @@ const icons: Record<string, LucideIcon> = {
   lawn: Sprout,
   electronics: Cpu,
   kitchen: Microwave,
+  haircare: SprayCan,
 };
 
 const labels: Record<string, string> = {
@@ -43,6 +45,7 @@ const labels: Record<string, string> = {
   lawn: "Lawn",
   electronics: "Electronics",
   kitchen: "Kitchen",
+  haircare: "Hair care",
 };
 
 export function categoryLabel(category: string): string {

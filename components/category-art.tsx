@@ -206,6 +206,19 @@ function KitchenArt() {
   );
 }
 
+function HairArt() {
+  return (
+    <g>
+      <ellipse cx="80" cy="140" rx="40" ry="7" fill="#dddcd8" />
+      <path d="M62 48c0-14 8-24 18-24s18 10 18 24v62c0 12-8 20-18 20s-18-8-18-20z" fill="#f6f3ec" />
+      <path d="M70 70h20v36c0 8-4 14-10 14s-10-6-10-14z" fill="#3ea31d" />
+      <rect x="70" y="34" width="20" height="16" rx="3" fill="#5bd12e" />
+      <path d="M74 34h12l2-8h-16z" fill="#2f9a16" />
+      <rect x="68" y="112" width="24" height="8" rx="2" fill="#eceae4" />
+    </g>
+  );
+}
+
 const arts: Record<string, () => ReactElement> = {
   laundry: LaundryArt,
   paper: PaperArt,
@@ -219,6 +232,7 @@ const arts: Record<string, () => ReactElement> = {
   lawn: LawnArt,
   electronics: ElectronicsArt,
   kitchen: KitchenArt,
+  haircare: HairArt,
 };
 
 export function CategoryArt({ category }: { category: string }) {
