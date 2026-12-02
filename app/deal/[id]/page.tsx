@@ -8,11 +8,13 @@ import {
   elsewhereDelivered,
   elsewhereSavings,
   formatCheckedAt,
+  dealPercent,
   formatMoney,
   getDealBySlug,
   getDeals,
   percentOff,
   savings,
+  type Deal,
   type ElsewhereOffer,
 } from "@/lib/deals";
 import { cn } from "@/lib/utils";
@@ -23,11 +25,15 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-function dealDescription(name: string, store: string, price: string, off: number, compareLabel: string, compare: string) {
+function dealDescription(deal: Deal) {
+  const price = formatMoney(deal.price);
+  const off = dealPercent(deal);
+  const basis = deal.headlineLabel ? ` with ${deal.headlineLabel}` : "";
+  const compare = formatMoney(deal.comparePrice);
   if (off > 0) {
-    return `${name} is ${price} at ${store}, ${off}% off the ${compareLabel.toLowerCase()} price of ${compare}.`;
+    return `${deal.name} is ${price}${basis} at ${deal.store}, ${off}% off the ${deal.compareLabel.toLowerCase()} price of ${compare}.`;
   }
-  return `${name} is ${price} at ${store}.`;
+  return `${deal.name} is ${price}${basis} at ${deal.store}.`;
 }
 
 export async function generateMetadata({ params }: PageProps<"/deal/[id]">): Promise<Metadata> {
@@ -36,16 +42,8 @@ export async function generateMetadata({ params }: PageProps<"/deal/[id]">): Pro
   if (!deal) return {};
 
   const price = formatMoney(deal.price);
-  const off = percentOff(deal.price, deal.comparePrice);
   const title = `${deal.name} for ${price}`;
-  const description = dealDescription(
-    deal.name,
-    deal.store,
-    price,
-    off,
-    deal.compareLabel,
-    formatMoney(deal.comparePrice),
-  );
+  const description = dealDescription(deal);
   const image = `/og/${deal.slug}.jpg`;
 
   return {
@@ -102,7 +100,7 @@ export default async function DealPage({ params }: PageProps<"/deal/[id]">) {
   const deal = getDealBySlug(id);
   if (!deal) notFound();
 
-  const off = percentOff(deal.price, deal.comparePrice);
+  const off = dealPercent(deal);
   const saved = savings(deal.price, deal.comparePrice);
   const subscribeOff =
     deal.subscribePrice !== undefined ? percentOff(deal.subscribePrice, deal.comparePrice) : 0;
@@ -153,6 +151,9 @@ export default async function DealPage({ params }: PageProps<"/deal/[id]">) {
           <p className="mt-5 text-5xl font-extrabold tracking-tight text-[#ffc400] tabular-nums sm:text-6xl">
             {formatMoney(deal.price)}
           </p>
+          {deal.headlineLabel ? (
+            <p className="mt-1 text-lg font-semibold text-[#5bd12e]">with {deal.headlineLabel}</p>
+          ) : null}
           <p className="mt-1 text-base text-white/55">
             <span className="line-through">
               {deal.compareLabel} {formatMoney(deal.comparePrice)}
@@ -164,6 +165,9 @@ export default async function DealPage({ params }: PageProps<"/deal/[id]">) {
               or {formatMoney(deal.subscribePrice)} with {deal.subscribeLabel}
               {subscribeOff > 0 ? ` (${subscribeOff}% off ${deal.compareLabel.toLowerCase()})` : ""}
             </p>
+          ) : null}
+          {deal.oneTimePrice !== undefined ? (
+            <p className="mt-1.5 text-base text-white/70">or {formatMoney(deal.oneTimePrice)} one-time</p>
           ) : null}
           {deal.elsewhere && deal.elsewhere.length > 0 ? (
             <ul className="mt-4 list-none space-y-2">

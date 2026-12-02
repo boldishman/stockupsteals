@@ -416,15 +416,16 @@
       "name": "ARM & HAMMER Liquid Laundry Detergent, Clean Burst Scent, 174 Fl Oz",
       "store": "Amazon",
       "category": "laundry",
-      "price": 13.98,
-      "subscribePrice": 13.28,
-      "subscribeLabel": "Subscribe & Save",
+      "price": 13.28,
       "comparePrice": 17.99,
       "compareLabel": "List",
       "count": "174 oz / 174 loads",
       "image": "/deals/arm-hammer-174.jpg",
       "url": "https://www.amazon.com/dp/B0G4KCCQN2?tag=stockupsteals-20",
-      "checkedAt": "2026-12-01T16:51:00-08:00"
+      "checkedAt": "2026-12-01T16:51:00-08:00",
+      "oneTimePrice": 13.98,
+      "discountPercent": 26,
+      "headlineLabel": "Subscribe & Save"
     },
     {
       "id": "arm-hammer-plus-softener-100",
@@ -432,15 +433,16 @@
       "name": "ARM & HAMMER Plus Softener Detergent, Orchard Bloom, 100.5 Fl Oz, 77 loads",
       "store": "Amazon",
       "category": "laundry",
-      "price": 8.0,
-      "subscribePrice": 7.6,
-      "subscribeLabel": "Subscribe & Save",
+      "price": 7.6,
       "comparePrice": 12.0,
       "compareLabel": "List",
       "count": "100.5 oz / 77 loads",
       "image": "/deals/arm-hammer-softener-100.jpg",
       "url": "https://www.amazon.com/dp/B0FNC81859?tag=stockupsteals-20",
-      "checkedAt": "2026-12-01T16:51:00-08:00"
+      "checkedAt": "2026-12-01T16:51:00-08:00",
+      "oneTimePrice": 8.0,
+      "discountPercent": 36,
+      "headlineLabel": "Subscribe & Save"
     },
     {
       "id": "irish-spring-original-2x30",
@@ -448,15 +450,16 @@
       "name": "Irish Spring Body Wash Pump, Original Clean, 30 Oz, Pack of 2",
       "store": "Amazon",
       "category": "soap",
-      "price": 10.96,
-      "subscribePrice": 10.41,
-      "subscribeLabel": "Subscribe & Save",
+      "price": 10.41,
       "comparePrice": 15.98,
       "compareLabel": "List",
       "count": "2 x 30 oz",
       "image": "/deals/irish-spring-2x30.jpg",
       "url": "https://www.amazon.com/dp/B0D14WZYTJ?tag=stockupsteals-20",
-      "checkedAt": "2026-12-01T16:51:00-08:00"
+      "checkedAt": "2026-12-01T16:51:00-08:00",
+      "oneTimePrice": 10.96,
+      "discountPercent": 34,
+      "headlineLabel": "Subscribe & Save"
     },
     {
       "id": "dove-men-fresh-clean-28",
@@ -464,15 +467,16 @@
       "name": "Dove Men Fresh & Clean 2-in-1 Shampoo & Conditioner with Menthol, 28oz",
       "store": "Amazon",
       "category": "shampoo",
-      "price": 6.99,
-      "subscribePrice": 6.64,
-      "subscribeLabel": "Subscribe & Save",
+      "price": 6.64,
       "comparePrice": 9.99,
       "compareLabel": "List",
       "count": "28 oz",
       "image": "/deals/dove-men-28.jpg",
       "url": "https://www.amazon.com/dp/B0FRNFCBHH?tag=stockupsteals-20",
-      "checkedAt": "2026-12-01T16:51:00-08:00"
+      "checkedAt": "2026-12-01T16:51:00-08:00",
+      "oneTimePrice": 6.99,
+      "discountPercent": 33,
+      "headlineLabel": "Subscribe & Save"
     },
     {
       "id": "charmin-ultra-strong-12-xl",
@@ -480,15 +484,16 @@
       "name": "Charmin Ultra Strong Toilet Paper, 12 Mega XL Rolls = 72 Regular Rolls",
       "store": "Amazon",
       "category": "paper",
-      "price": 17.96,
-      "subscribePrice": 17.06,
-      "subscribeLabel": "Subscribe & Save",
+      "price": 17.06,
       "comparePrice": 24.99,
       "compareLabel": "List",
       "count": "12 mega XL rolls",
       "image": "/deals/charmin-ultra-strong-12.jpg",
       "url": "https://www.amazon.com/dp/B0HF1H32X3?tag=stockupsteals-20",
-      "checkedAt": "2026-12-01T16:51:00-08:00"
+      "checkedAt": "2026-12-01T16:51:00-08:00",
+      "oneTimePrice": 17.96,
+      "discountPercent": 31,
+      "headlineLabel": "Subscribe & Save"
     },
     {
       "id": "brawny-tear-a-square-6",
@@ -496,15 +501,16 @@
       "name": "Brawny Tear-A-Square 3-Ply Paper Towels, 6 Double Rolls = 12 Regular Rolls",
       "store": "Amazon",
       "category": "paper",
-      "price": 10.58,
-      "subscribePrice": 10.05,
-      "subscribeLabel": "Subscribe & Save",
+      "price": 10.05,
       "comparePrice": 13.44,
       "compareLabel": "Typical",
       "count": "6 double rolls",
       "image": "/deals/brawny-tas-6.jpg",
       "url": "https://www.amazon.com/dp/B0F9528CFR?tag=stockupsteals-20",
-      "checkedAt": "2026-12-01T16:51:00-08:00"
+      "checkedAt": "2026-12-01T16:51:00-08:00",
+      "oneTimePrice": 10.58,
+      "discountPercent": 25,
+      "headlineLabel": "Subscribe & Save"
     }
   ]
 }

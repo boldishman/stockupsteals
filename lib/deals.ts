@@ -9,6 +9,9 @@ export type Deal = {
   price: number;
   subscribePrice?: number;
   subscribeLabel?: string;
+  oneTimePrice?: number;
+  headlineLabel?: string;
+  discountPercent?: number;
   comparePrice: number;
   compareLabel: string;
   note?: string;
@@ -133,6 +136,9 @@ function parseDeal(value: unknown, index: number): Deal {
   assertAllowlistedDealUrl(url, id);
 
   const subscribePrice = value.subscribePrice;
+  const oneTimePrice = value.oneTimePrice;
+  const headlineLabel = value.headlineLabel;
+  const discountPercent = value.discountPercent;
   const note = value.note;
   const subscribeLabel = value.subscribeLabel;
   const image = typeof value.image === "string" ? value.image.trim() : "";
@@ -164,6 +170,16 @@ function parseDeal(value: unknown, index: number): Deal {
       typeof subscribeLabel === "string" && subscribeLabel.trim() !== ""
         ? subscribeLabel.trim()
         : "Subscribe & Save",
+    oneTimePrice:
+      typeof oneTimePrice === "number" && Number.isFinite(oneTimePrice) ? oneTimePrice : undefined,
+    headlineLabel:
+      typeof headlineLabel === "string" && headlineLabel.trim() !== ""
+        ? headlineLabel.trim()
+        : undefined,
+    discountPercent:
+      typeof discountPercent === "number" && Number.isFinite(discountPercent)
+        ? discountPercent
+        : undefined,
     comparePrice: requiredNumber(value, "comparePrice", id),
     compareLabel: requiredString(value, "compareLabel", id),
     note: typeof note === "string" && note.trim() !== "" ? note.trim() : undefined,
@@ -204,6 +220,13 @@ export function formatMoney(amount: number): string {
 export function percentOff(price: number, comparePrice: number): number {
   if (!(comparePrice > price) || comparePrice <= 0) return 0;
   return Math.round(((comparePrice - price) / comparePrice) * 100);
+}
+
+export function dealPercent(deal: Pick<Deal, "price" | "comparePrice" | "discountPercent">): number {
+  if (typeof deal.discountPercent === "number" && Number.isFinite(deal.discountPercent)) {
+    return deal.discountPercent;
+  }
+  return percentOff(deal.price, deal.comparePrice);
 }
 
 export function formatCheckedAt(iso: string): string {

@@ -39,8 +39,9 @@ function wrap(text, max) {
 }
 
 for (const deal of deals) {
-  const off =
-    deal.comparePrice > deal.price && deal.comparePrice > 0
+  const off = Number.isFinite(deal.discountPercent)
+    ? deal.discountPercent
+    : deal.comparePrice > deal.price && deal.comparePrice > 0
       ? Math.round(((deal.comparePrice - deal.price) / deal.comparePrice) * 100)
       : 0;
   const nameLines = wrap(deal.name, 24);
@@ -51,6 +52,10 @@ for (const deal of deals) {
     )
     .join("");
   const priceY = 168 + nameLines.length * 48 + 28;
+  const compareY = deal.headlineLabel ? priceY + 78 : priceY + 46;
+  const basis = deal.headlineLabel
+    ? `<text x="620" y="${priceY + 40}" fill="#5bd12e" font-family="Outfit" font-size="24" font-weight="700">with ${xml(deal.headlineLabel)}</text>`
+    : "";
   const photo = deal.image
     ? await sharp(path.join(root, "public", deal.image))
         .resize(460, 460, { fit: "contain", background: "#f4f4f1" })
@@ -74,7 +79,8 @@ for (const deal of deals) {
   <text x="620" y="96" fill="#5bd12e" font-family="Outfit" font-size="22" font-weight="700" letter-spacing="3">STOCKUPSTEALS</text>
   ${nameSvg}
   <text x="620" y="${priceY}" fill="#ffc400" font-family="Outfit" font-size="64" font-weight="800">${xml(money(deal.price))}</text>
-  <text x="620" y="${priceY + 46}" fill="#a3a3a3" font-family="Outfit" font-size="26" font-weight="600">${xml(deal.compareLabel)} ${xml(money(deal.comparePrice))}${off > 0 ? ` · ${off}% off` : ""}</text>
+  ${basis}
+  <text x="620" y="${compareY}" fill="#a3a3a3" font-family="Outfit" font-size="26" font-weight="600">${xml(deal.compareLabel)} ${xml(money(deal.comparePrice))}${off > 0 ? ` · ${off}% off` : ""}</text>
   <text x="620" y="572" fill="#9a9a9a" font-family="Outfit" font-size="18">${xml(deal.store)}</text>
 </svg>`;
 

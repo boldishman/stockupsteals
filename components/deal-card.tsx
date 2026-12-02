@@ -7,6 +7,7 @@ import {
   elsewhereDelivered,
   elsewhereSavings,
   formatCheckedAt,
+  dealPercent,
   formatMoney,
   percentOff,
   savings,
@@ -44,7 +45,7 @@ function ElsewhereLine({ offer, ourPrice }: { offer: ElsewhereOffer; ourPrice: n
 }
 
 export function DealCard({ deal }: { deal: Deal }) {
-  const off = percentOff(deal.price, deal.comparePrice);
+  const off = dealPercent(deal);
   const saved = savings(deal.price, deal.comparePrice);
   const subscribeOff =
     deal.subscribePrice !== undefined
@@ -100,6 +101,9 @@ export function DealCard({ deal }: { deal: Deal }) {
           <p className="text-3xl font-extrabold tracking-tight text-[#ffc400] tabular-nums">
             {formatMoney(deal.price)}
           </p>
+          {deal.headlineLabel ? (
+            <p className="mt-0.5 text-sm font-semibold text-[#5bd12e]">with {deal.headlineLabel}</p>
+          ) : null}
           <p className="mt-0.5 text-sm text-white/55">
             <span className="line-through">
               {deal.compareLabel} {formatMoney(deal.comparePrice)}
@@ -111,6 +115,9 @@ export function DealCard({ deal }: { deal: Deal }) {
               or {formatMoney(deal.subscribePrice)} with {deal.subscribeLabel}
               {subscribeOff > 0 ? ` (${subscribeOff}% off ${deal.compareLabel.toLowerCase()})` : ""}
             </p>
+          ) : null}
+          {deal.oneTimePrice !== undefined ? (
+            <p className="mt-1 text-sm text-white/70">or {formatMoney(deal.oneTimePrice)} one-time</p>
           ) : null}
           {deal.elsewhere && deal.elsewhere.length > 0 ? (
             <ul className="mt-2 list-none space-y-1.5">
