@@ -1,5 +1,5 @@
 {
-  "imageNote": "Leave image as an empty string to show the category illustration. Do not paste or hotlink Amazon product image URLs. After 3 qualifying Associates sales, Product Advertising API access unlocks. Request the image only through that API, save the file in public/deals/, and set image to a local path such as \"/deals/tide-pods.jpg\".",
+  "imageNote": "Product photos are locally saved copies of each listing's Amazon main image, stored under public/deals/. Do not hotlink Amazon image URLs.",
   "deals": [
     {
       "id": "tide-pods-112-original",
@@ -86,13 +86,13 @@
       "name": "Lacoste Heritage Supima cotton bath towel 30x54",
       "store": "Amazon",
       "category": "towels",
-      "price": 11.99,
-      "comparePrice": 36,
+      "price": 14.99,
+      "comparePrice": 36.0,
       "compareLabel": "List",
       "count": "1 towel",
       "image": "/deals/lacoste-towel.jpg",
       "url": "https://www.amazon.com/dp/B09MGC868K?tag=stockupsteals-20",
-      "checkedAt": "2026-11-30T21:08:00-08:00"
+      "checkedAt": "2026-12-01T16:21:59-08:00"
     },
     {
       "id": "all-mighty-pacs-odor-relief-56-2pk",
@@ -288,13 +288,13 @@
       "name": "EGO POWER+ 16\" Cordless Weed Trimmer with Battery and Charger - ST1623T",
       "store": "Amazon",
       "category": "lawn",
-      "price": 199.0,
+      "price": 229.0,
       "comparePrice": 359.0,
       "compareLabel": "List",
       "count": "16 in, 4.0Ah battery and charger included",
       "image": "/deals/ego-trimmer-16.jpg",
       "url": "https://www.amazon.com/dp/B09RND55QM?tag=stockupsteals-20",
-      "checkedAt": "2026-12-01T01:25:00-08:00",
+      "checkedAt": "2026-12-01T16:21:59-08:00",
       "elsewhere": [
         {
           "store": "Ace Hardware",
